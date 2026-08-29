@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0f1216" />
+<meta name="description" content="Learn the streets and towns of anywhere on Earth by naming them on a blank map." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<title>MapGuesser — learn the map by name</title>
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+<link rel="stylesheet" href="vendor/maplibre-gl.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="map"></div>
+
+<!-- ───────────── Setup panel ───────────── -->
+<aside id="setup" class="panel">
+  <header class="panel-head">
+    <h1>🗺️ MapGuesser</h1>
+    <p class="sub">Name the streets and towns from memory.</p>
+  </header>
+
+  <div class="panel-body">
+    <section class="field">
+      <label class="lbl">What do you want to learn?</label>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn is-on" data-mode="streets">Streets</button>
+        <button class="seg-btn" data-mode="places">Towns &amp; cities</button>
+      </div>
+    </section>
+
+    <section class="field">
+      <label class="lbl">Difficulty <span class="hint" id="levelHint"></span></label>
+      <input type="range" id="levelRange" min="1" max="5" step="1" value="1" />
+      <div class="levels" id="levelTicks"></div>
+      <p class="desc" id="levelDesc"></p>
+    </section>
+
+    <section class="field">
+      <label class="lbl">Game style</label>
+      <div class="seg" id="styleSeg">
+        <button class="seg-btn is-on" data-style="free">You choose</button>
+        <button class="seg-btn" data-style="spotlight">Spotlight</button>
+      </div>
+      <p class="desc" id="styleDesc">Click any street on the map to select it, then type its name.</p>
+    </section>
+
+    <section class="field">
+      <label class="lbl">Map style</label>
+      <div class="seg" id="baseSeg">
+        <button class="seg-btn is-on" data-base="dark">Dark</button>
+        <button class="seg-btn" data-base="light">Light</button>
+        <button class="seg-btn" data-base="blank">Blank</button>
+      </div>
+      <p class="desc">Blank hides the basemap entirely — only the shapes you have to name.</p>
+    </section>
+
+    <section class="field">
+      <label class="lbl">Practice area</label>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Search a city, region or country…" autocomplete="off" />
+        <button id="searchBtn" class="btn ghost">Find</button>
+      </div>
+      <div id="searchResults" class="results" hidden></div>
+      <button id="useViewBtn" class="btn ghost wide">Use the current map view</button>
+      <p class="desc" id="areaDesc">Pan and zoom the map, then pick an area.</p>
+    </section>
+  </div>
+
+  <footer class="panel-foot">
+    <button id="startBtn" class="btn primary wide" disabled>Start round</button>
+    <button id="installBtn" class="btn ghost wide" hidden>Install as an app</button>
+    <p class="tiny" id="bestLine"></p>
+  </footer>
+</aside>
+
+<button id="setupToggle" class="fab" title="Settings" hidden>⚙</button>
+
+<!-- ───────────── HUD ───────────── -->
+<div id="hud" hidden>
+  <div class="hud-stats">
+    <div class="stat"><span class="stat-v" id="statScore">0</span><span class="stat-k">points</span></div>
+    <div class="stat"><span class="stat-v" id="statFound">0/0</span><span class="stat-k">found</span></div>
+    <div class="stat"><span class="stat-v" id="statStreak">0</span><span class="stat-k">streak</span></div>
+    <div class="stat"><span class="stat-v" id="statTime">0:00</span><span class="stat-k">time</span></div>
+  </div>
+
+  <div class="hud-main">
+    <div id="selectBar">
+      <span class="pill" id="selectPill">Click a street on the map to select it</span>
+      <button id="skipBtn" class="btn ghost sm" hidden>Skip</button>
+    </div>
+    <form id="guessForm" autocomplete="off">
+      <input type="text" id="guessInput" placeholder="Select something on the map first…" disabled
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+    </form>
+    <div id="feedback" class="feedback"></div>
+  </div>
+
+  <div class="hud-actions">
+    <button id="hintBtn" class="btn ghost sm" title="Reveal a letter of a random remaining answer">Hint</button>
+    <button id="listBtn" class="btn ghost sm">List</button>
+    <button id="giveUpBtn" class="btn ghost sm">Reveal all</button>
+  </div>
+</div>
+
+<!-- ───────────── Found list ───────────── -->
+<aside id="listPanel" class="panel right" hidden>
+  <header class="panel-head row">
+    <h2>Progress</h2>
+    <button id="listClose" class="icon-btn">✕</button>
+  </header>
+  <div class="panel-body" id="listBody"></div>
+</aside>
+
+<!-- ───────────── Loading / summary overlays ───────────── -->
+<div id="overlay" class="overlay" hidden>
+  <div class="card" id="overlayCard"></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

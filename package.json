@@ -1,0 +1,26 @@
+{
+  "name": "mapguesser",
+  "version": "0.1.0",
+  "description": "Learn the streets and towns of any place on Earth by naming them on a blank map.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node test/logic.test.mjs && node test/smoke.mjs",
+    "test:logic": "node test/logic.test.mjs",
+    "test:smoke": "node test/smoke.mjs",
+    "icons": "python3 scripts/make_icons.py --android",
+    "build": "node scripts/build-www.mjs",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "npm run android:sync && cap open android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.0",
+    "puppeteer-core": "^25.9.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/core": "^8.5.0"
+  }
+}

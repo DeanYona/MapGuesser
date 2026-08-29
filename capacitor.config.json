@@ -1,0 +1,12 @@
+{
+  "appId": "com.mapguesser.app",
+  "appName": "MapGuesser",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0f1216"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
